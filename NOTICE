@@ -1,0 +1,25 @@
+rfxrs
+Copyright 2026 the rfxrs authors
+
+This product contains a Rust port of the RemoteFX codec encoder stages from
+FreeRDP (https://github.com/FreeRDP/FreeRDP), which is licensed under the
+Apache License, Version 2.0:
+
+    RemoteFX Codec Library
+    Copyright 2011 Vic Lee
+    Copyright 2011 Norbert Federa <norbert.federa@thincast.com>
+
+The ported algorithms are RGB-to-YCbCr color conversion, the standard RemoteFX
+2D DWT, scalar quantization, differential encoding, and RLGR1 entropy coding.
+They derive from the following FreeRDP source files:
+
+    libfreerdp/codec/rfx_encode.c
+    libfreerdp/codec/rfx_dwt.c
+    libfreerdp/codec/rfx_quantization.c
+    libfreerdp/codec/rfx_rlgr.c
+    libfreerdp/codec/rfx_bitstream.h
+    libfreerdp/codec/rfx_differential.h
+    libfreerdp/primitives/prim_colors.c
+
+The implementation reproduces FreeRDP's deterministic scalar reference paths
+byte for byte, so standard RDP clients can decode the output.

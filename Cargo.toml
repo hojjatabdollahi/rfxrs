@@ -1,0 +1,28 @@
+[package]
+name = "rfxrs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+description = "Pure-Rust RemoteFX tile encoder (RLGR1) for the RemoteFX-Progressive EGFX path"
+repository = "https://github.com/hojjatabdollahi/rfxrs"
+documentation = "https://docs.rs/rfxrs"
+readme = "README.md"
+keywords = ["rdp", "remotefx", "rfx", "egfx", "codec"]
+categories = ["encoding", "multimedia::encoding"]
+include = ["src/**/*.rs", "README.md", "LICENSE", "NOTICE"]
+
+[lib]
+name = "rfxrs"
+
+[dependencies]
+ironrdp-pdu = { version = "0.9", optional = true }
+rayon = "1"
+
+[features]
+# Enables the `progressive` module, which wraps encoded tiles into IronRDP's
+# RemoteFX Progressive wire structures.
+ironrdp = ["dep:ironrdp-pdu"]
+
+[package.metadata.docs.rs]
+all-features = true
